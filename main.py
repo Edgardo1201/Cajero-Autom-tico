@@ -41,3 +41,31 @@ else:
                     print("Monto inválido.")
             except ValueError:
                 print("Ingresa un número válido.")
+
+
+
+
+	elif opcion == 3:
+            try:
+                retiro = float(input("Ingrese monto a retirar: "))
+                if retiro > 0 and retiro <= saldo:
+                    saldo -= retiro
+                    movimientos.append(f"Retiro: -${retiro}")
+                    print("Retiro realizado.")
+                else:
+                    print("Fondos insuficientes o monto inválido.")
+            except ValueError:
+                print(" Ingresa un número válido.")
+        elif opcion == 4:
+            print("\nHistorial de movimientos:")
+            if len(movimientos) == 0:
+                print("No hay movimientos registrados.")
+            else:
+                for mov in movimientos:
+                    print("-", mov)
+        elif opcion == 5:
+            print(" Gracias por usar el cajero.")
+        else:
+            print("Opción inválida.")
+    # Guardar cambios en el usuario
+    usuarios[pin]["saldo"] = saldo
