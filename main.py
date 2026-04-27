@@ -1,4 +1,11 @@
-# ===== ISRAEL PEREZ =====
+# Base de datos de usuarios (PIN : saldo)
+usuarios = {
+    "1234": {"saldo": 1000, "movimientos": []},
+    "5678": {"saldo": 500, "movimientos": []}
+}
+
+print("Bienvenido a tu Cajero Automático")
+
 # --- LOGIN CON PIN ---
 pin = input("Ingrese su PIN: ")
 
@@ -11,7 +18,7 @@ else:
     movimientos = usuarios[pin]["movimientos"]
     opcion = 0
     
-  # --- MENÚ PRINCIPAL ---
+    # --- MENÚ PRINCIPAL ---
     while opcion != 5:
         print("\n--- MENÚ ---")
         print("1. Consultar saldo")
@@ -41,11 +48,8 @@ else:
                     print("Monto inválido.")
             except ValueError:
                 print("Ingresa un número válido.")
-
-
-
-
-	elif opcion == 3:
+                
+        elif opcion == 3:
             try:
                 retiro = float(input("Ingrese monto a retirar: "))
                 if retiro > 0 and retiro <= saldo:
@@ -56,6 +60,7 @@ else:
                     print("Fondos insuficientes o monto inválido.")
             except ValueError:
                 print(" Ingresa un número válido.")
+
         elif opcion == 4:
             print("\nHistorial de movimientos:")
             if len(movimientos) == 0:
@@ -63,9 +68,11 @@ else:
             else:
                 for mov in movimientos:
                     print("-", mov)
+
         elif opcion == 5:
             print(" Gracias por usar el cajero.")
         else:
             print("Opción inválida.")
+
     # Guardar cambios en el usuario
     usuarios[pin]["saldo"] = saldo

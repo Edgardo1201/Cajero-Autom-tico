@@ -6,7 +6,8 @@ Este proyecto es una simulación básica de un cajero automático (ATM) desarrol
 
 Autores
 Israel Perez
-Maria
+Maria Corno
+Edgardo miranda
 Edmanuel cruz
 Funcionalidades
 
